@@ -4868,7 +4868,13 @@ function reduceLoanAssets(repaymentAmount) {
                 document.getElementById('amount').value = '';
                 document.getElementById('description').value = '';
                 document.getElementById('transactionCharge').value = '';
-                document.getElementById('date').value = new Date().toISOString().slice(0, 16);
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                document.getElementById('date').value = `${year}-${month}-${day}T${hours}:${minutes}`;
                 setType('expense');
                 modal.classList.remove('hidden');
                 updateProfileTransferSelectors();
@@ -5431,15 +5437,6 @@ function reduceLoanAssets(repaymentAmount) {
                     if (document.getElementById('transferInterest')) {
                         document.getElementById('transferInterest').value = '';
                     }
-                    
-                    // Set date to current time for next transaction
-                    const now = new Date();
-                    const year = now.getFullYear();
-                    const month = String(now.getMonth() + 1).padStart(2, '0');
-                    const day = String(now.getDate()).padStart(2, '0');
-                    const hours = String(now.getHours()).padStart(2, '0');
-                    const minutes = String(now.getMinutes()).padStart(2, '0');
-                    document.getElementById('date').value = `${year}-${month}-${day}T${hours}:${minutes}`;
                     
                     // Focus on amount field for quick entry
                     document.getElementById('amount').focus();
